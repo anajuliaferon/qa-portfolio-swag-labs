@@ -76,3 +76,18 @@ Projeto prático de testes manuais, documentação em **BDD/Gherkin** e reporte 
 - **Passos para Reproduzir:** Logar com `problem_user`, adicionar produto ao carrinho, ir ao `Checkout`, preencher `First Name`, tentar digitar no `Last Name` e clicar em `Continue`.
 - **Resultado Esperado:** O texto digitado deve permanecer no campo `Last Name`, permitindo finalizar a compra.
 - **Resultado Atual:** O texto digitado no `Last Name` sobrescreve o `First Name` (exibindo apenas a última letra) e o `Last Name` fica vazio, gerando `Error: Last Name is required`.
+- 
+### [BUG-003] Botão "Add to cart" não funciona em 3 produtos do catálogo (`problem_user`)
+- **Severidade:** Alta | **Prioridade:** Alta (impede a compra de metade do catálogo)
+- **Ambiente:** Google Chrome / Windows — `/inventory.html`
+- **Usuário afetado:** `problem_user`
+- **Passos para Reproduzir:**
+  1. Realizar login no Swag Labs (`saucedemo.com`) com `problem_user` e `secret_sauce`.
+  2. Na vitrine de produtos (`inventory.html`), clicar no botão `Add to cart` dos produtos:
+     - `Sauce Labs Bolt T-Shirt` ($15.99)
+     - `Sauce Labs Fleece Jacket` ($49.99)
+     - `Test.allTheThings() T-Shirt (Red)` ($15.99)
+  3. Observar o estado dos botões e o contador do ícone do carrinho.
+- **Resultado Esperado:** O botão deve mudar para `Remove` e o contador do carrinho deve incrementar a cada produto adicionado.
+- **Resultado Atual:** Os botões `Add to cart` desses 3 produtos não respondem ao clique, permanecem como `Add to cart` e os itens não são adicionados ao carrinho (que permanece travado nos outros 3 itens).
+- **Evidência:** Print da tela `inventory.html` exibindo os 3 produtos afetados com o botão `Add to cart` inalterado.
